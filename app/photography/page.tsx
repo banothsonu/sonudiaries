@@ -3,6 +3,7 @@ import { Container } from "@/components/container";
 import { PageHeader } from "@/components/page-header";
 import { photos } from "@/content/photography";
 import { pageMetadata } from "@/lib/metadata";
+import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Photography",
@@ -11,10 +12,18 @@ export const metadata = pageMetadata({
 });
 
 export default function PhotographyPage() {
+  const instagram = site.socials.find((s) => s.label === "Instagram");
   return (
     <>
       <PageHeader eyebrow="Photography" title="Light, places and quiet moments.">
         <p>A slowly growing collection of photographs from travels and everyday life.</p>
+        {instagram && (
+          <p className="mt-4">
+            <a href={instagram.href} target="_blank" rel="me noopener" className="link-underline text-base text-ink">
+              More on Instagram @sonudiaries ↗<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </p>
+        )}
       </PageHeader>
       <Container>
         <ul className="columns-1 gap-6 sm:columns-2 lg:columns-3">

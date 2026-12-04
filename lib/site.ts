@@ -12,7 +12,7 @@ export const site = {
   socials: [
     // TODO: replace with your real profiles
     { label: "GitHub", href: "https://github.com/banothsonu" },
-    { label: "Instagram", href: "https://instagram.com/" },
+    { label: "Instagram", href: "https://www.instagram.com/sonudiaries/" },
     { label: "LinkedIn", href: "https://linkedin.com/" },
     { label: "X", href: "https://x.com/" },
   ],

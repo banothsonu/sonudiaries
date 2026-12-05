@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sculpting Mind, Body & Soul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet, serious personal library — calm, studious, encouraging.
+   IDEA: a bookshelf of ten bound volumes; pull one out and it opens to its syllabus.
+   PICTURE: the shelf itself — ten coloured spines with progress ribbons.
+   COLOUR and TYPE: white paper and dark ink, each volume's binding colour leads its page; Newsreader titles, Inter Tight text.
+   LAYOUT: masthead + search, full-width shelf, then the open volume below with tabbed sections. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16150f);--ink:light-dark(#1d1b16,#ece8df);--mut:light-dark(#6a655b,#a39d90);--line:light-dark(#e6e1d6,#34312a);--card:light-dark(#f7f5f0,#1f1d17);--wood:light-dark(#3a2a1c,#0c0b08);--c:#1f4e79}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit;text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+
+<style>
+.mast{padding-bottom:12px}
+.mast .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end}
+.mast h1{font-size:clamp(34px,5vw,52px)}
+.mast p{margin:10px 0 0;color:var(--mut);max-width:60ch}
+.srch{display:flex;flex-direction:column;gap:8px}
+.srch input{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+.tot{display:flex;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:14px}.tot b{color:var(--ink);font-weight:600}
+@media(max-width:760px){.mast .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band mast"><div class="wrap">
+  <div><h1>Sculpting Mind, Body &amp; Soul</h1>
+  <p>Your personal university for life — ten volumes on how the brain works, how the body functions, how people behave, how to decide well, manage money and live a meaningful life.</p></div>
+  <div class="srch"><label for="q" style="font-size:14px;color:var(--mut)">Search every topic, framework, book and person</label>
+  <input id="q" type="search" placeholder="e.g. Stoicism, dopamine, Eisenhower, Kahneman" autocomplete="off">
+  <div class="tot" id="tot"></div></div>
+</div></header>
+
+<style>
+.shelfband{padding-top:8px;padding-bottom:0}
+.shelf{display:flex;gap:6px;align-items:flex-end;padding:18px 14px 0;background:linear-gradient(var(--card),var(--card)) top/100% calc(100% - 18px) no-repeat;border-radius:14px 14px 0 0;min-height:300px;overflow-x:auto;scroll-snap-type:x proximity}
+.board{height:18px;background:var(--wood);border-radius:0 0 6px 6px;box-shadow:0 8px 18px -10px #0006}
+.sp{flex:1 0 64px;max-width:104px;border:0;border-radius:5px 5px 2px 2px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 4px 10px;position:relative;scroll-snap-align:start;transition:transform .25s ease;box-shadow:inset -6px 0 0 #0002,inset 6px 0 0 #ffffff14}
+.sp:hover,.sp[aria-current=true]{transform:translateY(-16px)}
+.sp .n{font-family:Newsreader,serif;font-size:20px}
+.sp .t{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:600;font-size:14px;letter-spacing:.01em;line-height:1.1;max-height:190px}
+.sp .rib{width:70%;height:6px;background:#ffffff40;border-radius:3px;overflow:hidden}.sp .rib i{display:block;height:100%;background:#fff}
+.sp .dn{position:absolute;top:-1px;right:8px;width:12px;height:22px;background:#fff;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.sp.alt{background:var(--bg)!important;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.sp.alt .rib{display:none}
+</style>
+<section class="band shelfband" aria-label="Library shelf"><div class="wrap">
+  <div class="shelf" id="shelf" role="tablist"></div><div class="board"></div>
+</div></section>
+
+<style>
+.vol{padding-top:28px}
+.vh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;border-top:8px solid var(--c);padding-top:22px}
+.vh .num{font-family:Newsreader,serif;font-size:clamp(48px,7vw,76px);line-height:.9;color:var(--c)}
+.vh h2{font-size:clamp(30px,4vw,44px)}
+.vh .obj{margin:8px 0 0;max-width:70ch}
+.vh .meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--mut);align-items:center}
+.bar{width:180px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c)}
+.tabs{display:flex;gap:6px;margin:22px 0 4px;flex-wrap:nowrap}
+.tabs button{flex:none;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);background:none;border-radius:999px;cursor:pointer;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--c);border-color:var(--c);color:#fff}
+.pane{padding-top:14px}
+.pane h3{font-size:24px;margin:22px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mut);padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.ck{width:44px;padding:4px}
+.chk{width:40px;height:40px;flex:none;border-radius:8px;border:1.5px solid var(--line);background:none;cursor:pointer;display:grid;place-items:center}
+.chk[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.chk svg{width:18px;height:18px}
+tr.done td:not(.ck){color:var(--mut)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.item{background:var(--card);border-radius:10px;padding:12px 14px;border-left:4px solid var(--c)}
+.item b{display:block}
+.ex{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ex li{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:10px;padding:6px 12px 6px 6px}
+.ex li.done span{text-decoration:line-through;color:var(--mut)}
+.out{margin-top:24px;padding:18px 20px;border-radius:12px;background:var(--c);color:#fff;font-family:Newsreader,serif;font-size:21px;line-height:1.3}
+.note{color:var(--mut);font-size:14px;margin-top:10px}
+.res td:first-child{font-weight:600;white-space:nowrap;width:110px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+/* Deep notes */
+.dsec{border-top:1px solid var(--line);margin-top:34px;padding-top:22px;scroll-margin-top:16px}
+.dsec .dt{font-size:clamp(26px,3vw,34px);margin:2px 0 10px}
+.dsec .lede{font-size:18px;max-width:70ch;margin:0 0 6px}
+.dsec h4{font-size:15px;font-weight:600;margin:22px 0 10px;color:var(--mut)}
+.dsec .item ul{margin:6px 0 0;padding-left:18px}.dsec .item li{margin:4px 0}
+.dsec .item span{color:var(--mut)}
+.box{border:1.5px dashed var(--line);border-radius:10px;padding:12px 14px}
+.box b{display:block;color:var(--c);margin-bottom:4px}.box ul{margin:0;padding-left:18px}
+.qt{margin:20px 0 0;padding:16px 20px;border-left:4px solid var(--c);background:var(--card);border-radius:0 10px 10px 0}
+.qt p{font-family:Newsreader,serif;font-size:22px;margin:0;line-height:1.3}
+.lk{border:0;background:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.dmark{display:flex;gap:12px;align-items:center;margin-top:18px;font-weight:500}
+.dres td:first-child{white-space:nowrap;width:110px;color:var(--mut);font-size:13px}
+</style>
+<main class="band vol" id="view"><div class="wrap" id="vw"></div></main>
+
+<style>
+.ft{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<footer class="band ft"><div class="wrap">Built from your curriculum. Volumes marked with a bookmark have Deep notes — sourced summaries written in our own words, with links to the originals. Your ticks and notes are saved in this browser only; use “Copy my library” in My library to back them up. Evidence labels: <b>Evidence-based</b> · <b>Framework</b> · <b>Perspective</b> — verify health claims with research and recognised institutions.</div></footer>
+
+<script src="data/deep-01.js"></script>
+<script>
+{
+const L=(t,u)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const D=[
+{n:"Life Lessons & Philosophy",s:"Life & Philosophy",c:"#6b2e4f",sub:"Wisdom, ethics, relationships and the good life",
+obj:"Understand life, human nature, values, relationships, decisions and what makes a good life.",
+topics:{h:["Subtopic","Principles / frameworks","Lesson"],r:[
+["Life and wisdom","Stoicism, existentialism, virtue ethics","Focus on what you can control"],
+["Time and priorities","Opportunity cost, finite time, mortality","Time is a non-renewable resource"],
+["Relationships","Reciprocity, trust, attachment, boundaries","Healthy relationships require mutual effort"],
+["Friendship","Social circles, influence, shared values","Choose your environment carefully"],
+["Failure","Growth through experience, antifragility","Failure can provide useful feedback"],
+["Rejection","Resilience, emotional regulation","Rejection is not your identity"],
+["Self-respect","Personal boundaries, dignity","Don't abandon your values for approval"],
+["Money and life","Diminishing returns, financial independence","Money is a tool, not the whole purpose"],
+["Happiness","Hedonic adaptation, gratitude","Happiness is not just achievement"],
+["Purpose","Ikigai, values, meaning","Build a life around meaningful priorities"],
+["Change","Impermanence, adaptability","Learn to adapt instead of resisting everything"],
+["Death and mortality","Memento mori, existential philosophy","Recognise the importance of how you spend life"]]},
+fw:{t:"Important philosophies",i:[["Stoicism","Control what is within your power."],["Aristotelian virtue ethics","Build character through repeated virtuous actions."],["Existentialism","Create meaning through choices and responsibility."],["Buddhist philosophy","Understand impermanence, attachment and suffering."],["Taoism","Understand balance, naturalness and non-forcing."],["Epicureanism","Sustainable happiness through simple pleasures and freedom from unnecessary disturbance."]]},
+res:[["YouTube","The School of Life; Einzelgänger; TED-Ed; CrashCourse Philosophy"],["Books","<i>Meditations</i> – Marcus Aurelius; <i>Letters from a Stoic</i> – Seneca; <i>Man's Search for Meaning</i> – Viktor Frankl; <i>The Daily Stoic</i> – Ryan Holiday; <i>The Art of Happiness</i> – Dalai Lama"],["Podcasts","The Partially Examined Life; Philosophy Bites; The Knowledge Project; On Being"],["Websites",L("Stanford Encyclopedia of Philosophy","https://plato.stanford.edu/")+"; "+L("Internet Encyclopedia of Philosophy","https://iep.utm.edu/")+"; "+L("Daily Stoic","https://dailystoic.com/")],["People","Marcus Aurelius, Seneca, Epictetus, Aristotle, Viktor Frankl, Alain de Botton, Ryan Holiday"]],
+rnote:"The Stanford Philosophy department also curates philosophy lectures, videos and podcasts. For linked talks, articles and books per subtopic, see the Deep notes tab.",
+ex:["Write 10 principles you want to live by","Maintain a daily reflection journal","Practise distinguishing what you can and cannot control","Evaluate your friendships based on trust, respect and reciprocity","Write a letter to your future self at age 30","Conduct a monthly life audit"],
+out:"Develop a personal philosophy and a set of values that guide your decisions."},
+
+{n:"Mindset & Mental Models",s:"Mindset & Models",c:"#1f4e79",sub:"Thinking, decisions, discipline and behaviour",
+obj:"Become a better thinker, decision-maker and problem solver.",
+topics:{h:["Subtopic","Principles / models","Practical lesson"],r:[
+["Growth mindset","Carol Dweck's growth mindset","Skills can develop with effort and feedback"],
+["Discipline","Identity-based habits, consistency","Build systems, not just goals"],
+["Motivation","Self-determination theory","Autonomy, competence and connection matter"],
+["Delayed gratification","Present bias, temporal discounting","Learn to consider future rewards"],
+["Decision-making","First principles thinking","Question assumptions"],
+["Strategic thinking","Second-order thinking","Consider consequences of consequences"],
+["Critical thinking","Falsifiability, evidence hierarchy","Question claims and verify evidence"],
+["Probability","Bayesian reasoning","Update beliefs when new evidence arrives"],
+["Simplicity","Occam's razor","Prefer simpler explanations when equally adequate"],
+["Problem solving","Inversion, root-cause analysis","Think about what could cause failure"],
+["Risk","Expected value, margin of safety","Understand both upside and downside"],
+["Learning","Compound learning, feedback loops","Knowledge accumulates through practice"]]},
+fw:{t:"20 mental models worth learning",list:["First principles thinking","Second-order thinking","Inversion","Circle of competence","Opportunity cost","Pareto principle (80/20)","Compound effect","Feedback loops","Marginal utility","Diminishing returns","Loss aversion","Confirmation bias","Availability heuristic","Survivorship bias","Base-rate thinking","Bayesian updating","Occam's razor","Hanlon's razor","Map vs territory","Lindy effect"]},
+res:[["YouTube","Farnam Street, Big Think, Veritasium, Sprouts, TED"],["Books","<i>The Great Mental Models</i> – Shane Parrish; <i>Thinking, Fast and Slow</i> – Daniel Kahneman; <i>Mindset</i> – Carol Dweck; <i>Poor Charlie's Almanack</i> – Charlie Munger"],["Podcasts","The Knowledge Project; Hidden Brain; Modern Wisdom; Freakonomics Radio"],["Websites",L("Farnam Street","https://fs.blog/")+"; "+L("Effectiviology","https://effectiviology.com/")+"; "+L("Ness Labs","https://nesslabs.com/")],["People","Charlie Munger, Shane Parrish, Daniel Kahneman, Carol Dweck, Annie Duke, James Clear"]],
+rnote:"Start with Farnam Street's mental models library and its introductory video on mental models.",
+ex:["Apply one mental model to a decision each day","Before a major decision, write three possible outcomes","Maintain a decision journal","Practise explaining complicated concepts in simple language","Identify one assumption you hold and look for evidence against it"],
+out:"Think independently, make better decisions and avoid common thinking errors."},
+
+{n:"Psychology & Neuroscience",s:"Psychology & Brain",c:"#5b3a8c",sub:"The brain, cognition, emotions and neuroplasticity",
+obj:"Understand the human brain, behaviour, memory, emotions, attention and learning.",
+topics:{t:"Psychology syllabus",h:["Subtopic","Theories / principles","What to learn"],r:[
+["Cognitive psychology","Information processing","How people think and process information"],
+["Behavioural psychology","Classical and operant conditioning","How behaviour is learned"],
+["Social psychology","Social influence, conformity","How people influence one another"],
+["Developmental psychology","Cognitive and psychosocial development","How humans change across life"],
+["Personality psychology","Big Five personality traits","Individual differences"],
+["Emotional psychology","Emotional regulation","Recognising and managing emotions"],
+["Cognitive biases","Heuristics and biases","Why judgement can be inaccurate"],
+["Attachment","Attachment theory","Relationship patterns"],
+["Motivation","Self-determination theory","What drives behaviour"],
+["Learning","Retrieval practice, spacing effect","How to learn effectively"],
+["Memory","Working memory, long-term memory","How memory works"],
+["Attention","Selective attention, cognitive load","Why concentration is limited"]]},
+t2:{t:"Neuroscience syllabus",h:["Subtopic","Concepts and principles"],r:[
+["Brain anatomy","Cerebrum, cerebellum, brainstem"],["Neurons","Neurons, dendrites, axons"],["Synapses","Synaptic transmission and plasticity"],["Neuroplasticity","Experience-dependent plasticity"],["Dopamine","Reward prediction, motivation and learning"],["Serotonin","Neurotransmission and mood regulation"],["Acetylcholine","Attention, learning and memory"],["Noradrenaline","Arousal and attention"],["Cortisol","Stress response and HPA axis"],["Brain networks","Default mode, salience and executive control networks"],["Memory","Hippocampus and memory consolidation"],["Emotions","Amygdala and distributed emotional networks"],["Sleep","Sleep architecture and memory consolidation"]]},
+fw:{t:"Important principles to study",i:[["Neuroplasticity","The nervous system changes with experience."],["Hebbian learning","Correlated neuronal activity can strengthen connections."],["Spacing effect","Distributed practice generally improves long-term retention."],["Testing effect","Retrieving information improves learning."],["Cognitive load theory","Working memory has limited capacity."],["Classical conditioning","Associations can shape responses."],["Operant conditioning","Consequences influence future behaviour."],["Reinforcement schedules","Timing and patterns of rewards affect behaviour."]]},
+res:[["YouTube","CrashCourse Psychology; SciShow Psych; Neuroscientifically Challenged; Andrew Huberman; Dr. Tracey Marks"],["Books","<i>The Brain That Changes Itself</i> – Norman Doidge; <i>Livewired</i> – David Eagleman; <i>Behave</i> – Robert Sapolsky; <i>Thinking, Fast and Slow</i> – Daniel Kahneman; <i>The Psychology of Money</i> – Morgan Housel"],["Podcasts","Hidden Brain; Huberman Lab; The Happiness Lab; The Psychology Podcast"],["Websites",L("BrainFacts","https://www.brainfacts.org/")+"; "+L("American Psychological Association","https://www.apa.org/")+"; "+L("Noba Psychology","https://nobaproject.com/")+"; "+L("NCBI Bookshelf","https://www.ncbi.nlm.nih.gov/books/")],["People","Robert Sapolsky, David Eagleman, Lisa Feldman Barrett, Daniel Kahneman, Andrew Huberman, Amishi Jha, Elizabeth Loftus"]],
+ex:["Use active recall instead of repeatedly rereading","Maintain a distraction log","Observe emotional triggers without immediately reacting","Practise spaced repetition","Learn one brain structure and its function each week","Identify cognitive biases in everyday decisions"],
+out:"Understand why you think, feel, learn and behave the way you do."},
+
+{n:"Physiology & Human Body",s:"Physiology & Body",c:"#a8342a",sub:"Anatomy, exercise, nutrition, sleep and longevity",
+obj:"Understand your body from cells to organ systems, and learn how to maintain physical performance.",
+topics:{t:"Complete physiology syllabus",h:["System / topic","Subtopics","Principles to understand"],r:[
+["Cell biology","Cells, tissues, organelles","Cellular structure and function"],["Skeletal system","Bones, joints, cartilage","Bone remodelling"],["Muscular system","Muscle fibres, contraction","Sliding filament theory"],["Nervous system","CNS, PNS, nerves","Neural signalling"],["Cardiovascular","Heart, blood, circulation","Cardiac output, blood pressure"],["Respiratory","Lungs, gas exchange","Oxygen and carbon dioxide transport"],["Digestive","Stomach, intestines, enzymes","Digestion and absorption"],["Endocrine","Hormones, glands","Hormonal feedback loops"],["Immune system","Immunity, inflammation","Innate and adaptive immunity"],["Renal system","Kidneys, filtration","Fluid and electrolyte balance"],["Reproductive","Reproductive anatomy","Reproductive physiology"],["Metabolism","ATP, glucose, fat oxidation","Energy balance"],["Exercise physiology","Strength, endurance, VO₂ max","Adaptation to training"],["Sleep physiology","Circadian rhythm, sleep stages","Sleep homeostasis"],["Ageing","Cellular ageing, tissue changes","Biological ageing"]]},
+t2:{t:"Nutrition science",h:["Topic","Important concepts"],r:[["Calories","Energy balance"],["Protein","Amino acids, muscle protein synthesis"],["Carbohydrates","Glycogen and energy"],["Fats","Essential fatty acids"],["Vitamins","Fat-soluble and water-soluble vitamins"],["Minerals","Calcium, iron, zinc, magnesium"],["Hydration","Electrolytes and fluid balance"],["Digestion","Gut function and nutrient absorption"],["Metabolism","Basal metabolic rate and total energy expenditure"],["Body composition","Fat mass and lean mass"]]},
+fw:{t:"Exercise science — study in detail",list:["Progressive overload","Specificity of training","Reversibility and detraining","Training volume and intensity","Muscle hypertrophy","Strength adaptation","Cardiovascular adaptation","Recovery and fatigue","Energy systems: ATP-PC, glycolytic and oxidative","Mobility, flexibility and stability","Periodisation","Injury prevention"]},
+res:[["YouTube","Institute of Human Anatomy; Osmosis; Ninja Nerd; Physiotutors; Renaissance Periodization"],["Books","<i>OpenStax Anatomy &amp; Physiology</i>; <i>Essentials of Strength Training and Conditioning</i> – NSCA; <i>Exercise Physiology</i> – Kenney, Wilmore and Costill; <i>Why We Sleep</i> – Matthew Walker"],["Podcasts","Stronger by Science; FoundMyFitness; The Peter Attia Drive; Huberman Lab"],["Websites",L("OpenStax Anatomy & Physiology","https://openstax.org/subjects/anatomy-and-physiology")+"; "+L("NHLBI","https://www.nhlbi.nih.gov/")+"; "+L("Nutrition.gov","https://www.nutrition.gov/")+"; "+L("ACSM","https://www.acsm.org/")],["People","Matthew Walker, Stuart Phillips, Brad Schoenfeld, Layne Norton, Peter Attia, Mike Israetel"]],
+rnote:"OpenStax is particularly useful: its anatomy and physiology textbook is free and organised by body system.",
+ex:["Learn one body system per month","Maintain an exercise and recovery journal","Study the anatomy of each major muscle group","Understand food labels and nutrition information","Track sleep consistency and training performance","Distinguish evidence-based fitness information from influencer claims"],
+out:"Understand how the body functions, adapts, recovers and performs."},
+
+{n:"Health, Wellness & Soul",s:"Wellness & Soul",c:"#2f6b4f",sub:"Wellbeing, spirituality, mindfulness and purpose",
+obj:"Develop emotional wellbeing, mental resilience, inner peace, self-awareness and a meaningful life.",
+topics:{h:["Subtopic","Principles / frameworks","What to learn"],r:[
+["Mental wellbeing","PERMA model","Positive emotion, engagement, relationships, meaning and accomplishment"],["Mindfulness","Present-moment awareness","Observe thoughts without automatically reacting"],["Meditation","Focused attention, open monitoring","Train attention and awareness"],["Self-compassion","Kristin Neff's framework","Treat yourself with understanding"],["Gratitude","Gratitude interventions","Recognise and appreciate positive experiences"],["Stress management","Stress response, coping strategies","Recognise and manage stress"],["Resilience","Psychological flexibility","Adapt to difficult situations"],["Happiness","Positive psychology","Understand wellbeing beyond temporary pleasure"],["Spirituality","Meaning, values and transcendence","Explore your relationship with life"],["Purpose","Values-based living","Align actions with what matters"],["Compassion","Empathy and altruism","Develop kindness towards others"],["Nature","Attention restoration","Understand the role of natural environments"]]},
+fw:{t:"Important concepts",i:[["PERMA model","Martin Seligman"],["Self-compassion","Kristin Neff"],["Broaden-and-build theory","Barbara Fredrickson"],["Flow theory","Mihaly Csikszentmihalyi"],["Mindfulness-based stress reduction","Jon Kabat-Zinn"],["Psychological flexibility","Acceptance and Commitment Therapy"],["Hedonic adaptation","How people adapt to positive and negative circumstances"],["Eudaimonic wellbeing","Living in accordance with meaning and values"]]},
+res:[["YouTube","Healthy Minds; Greater Good Science Center; Tara Brach; Jay Shetty; Matthieu Ricard"],["Books","<i>The Happiness Trap</i> – Russ Harris; <i>Self-Compassion</i> – Kristin Neff; <i>The Power of Now</i> – Eckhart Tolle; <i>Flow</i> – Mihaly Csikszentmihalyi; <i>The Art of Happiness</i> – Dalai Lama and Howard Cutler"],["Podcasts","The Happiness Lab; On Being; Ten Percent Happier; The Science of Happiness"],["Websites",L("Greater Good Science Center","https://greatergood.berkeley.edu/")+"; "+L("Mindful","https://www.mindful.org/")+"; "+L("Self-Compassion","https://self-compassion.org/")+"; "+L("Center for Healthy Minds","https://centerhealthyminds.org/")],["Courses",L("Yale – The Science of Well-Being","https://online.yale.edu/courses/science-well-being")+"; "+L("Coursera – The Science of Well-Being","https://www.coursera.org/learn/the-science-of-well-being")+"; "+L("Monash – Consciousness and Contemplative Studies","https://www.monash.edu/consciousness-contemplative-studies/resources")],["People","Martin Seligman, Kristin Neff, Jon Kabat-Zinn, Laurie Santos, Dacher Keltner, Richard Davidson"]],
+rnote:"Yale's course is especially useful: it pairs psychological research with practical weekly exercises.",
+ex:["10 minutes of daily meditation","Gratitude journaling","Weekly digital detox","Nature walks without headphones","Identify personal values","Practise self-compassion after mistakes","Perform one intentional act of kindness daily"],
+out:"Build emotional stability, self-awareness, meaning and inner balance."},
+
+{n:"Productivity & Performance",s:"Productivity",c:"#b36b00",sub:"Focus, habits, execution and learning",
+obj:"Learn to convert intentions into consistent action and meaningful results.",
+topics:{h:["Subtopic","Laws / principles / frameworks","Practical application"],r:[
+["Time management","Parkinson's law","Set realistic time limits"],["Prioritisation","Eisenhower Matrix","Separate urgent from important"],["Efficiency","Pareto principle","Identify high-impact activities"],["Deep work","Attention residue, cognitive switching","Protect focused work sessions"],["Habits","Habit loop, 4 laws of behaviour change","Design repeatable routines"],["Consistency","Compound effect","Make small improvements regularly"],["Goal setting","SMART, OKRs","Set measurable objectives"],["Execution","Getting Things Done","Capture and organise tasks"],["Planning","Time blocking","Assign work to specific time slots"],["Focus","Single-tasking","Reduce unnecessary context switching"],["Learning","Active recall, spaced repetition","Improve knowledge retention"],["Performance","Deliberate practice","Practise specific weaknesses"],["Burnout","Recovery and workload management","Balance effort and rest"],["Information management","PARA, Zettelkasten","Organise information for reuse"]]},
+fw:{t:"20 important frameworks",list:["Eisenhower Matrix","Pareto Principle","Parkinson's Law","Pomodoro Technique","Deep Work","Getting Things Done (GTD)","SMART Goals","OKRs","Time Blocking","Two-Minute Rule","Five-Minute Rule","Eat That Frog","Atomic Habits' Four Laws","Habit Stacking","Implementation Intentions","WOOP – Wish, Outcome, Obstacle, Plan","Spaced Repetition","Active Recall","Deliberate Practice","Weekly Review"]},
+res:[["YouTube","Ali Abdaal; Thomas Frank; Cal Newport; Justin Sung; Elizabeth Filips; Matt D'Avella"],["Books","<i>Deep Work</i> – Cal Newport; <i>Atomic Habits</i> – James Clear; <i>Getting Things Done</i> – David Allen; <i>The 7 Habits of Highly Effective People</i> – Stephen Covey; <i>Make Time</i> – Jake Knapp and John Zeratsky"],["Podcasts","Deep Questions; The Productivity Show; Beyond the To-Do List; The Tim Ferriss Show"],["Websites",L("James Clear","https://jamesclear.com/")+"; "+L("Cal Newport","https://calnewport.com/")+"; "+L("Forte Labs","https://fortelabs.com/")+"; "+L("UNC Learning Center","https://learningcenter.unc.edu/tips-and-tools/")],["People","James Clear, Cal Newport, David Allen, Stephen Covey, Tiago Forte, Barbara Oakley"]],
+rnote:"A useful starting point: Cal Newport on deep work, attention, digital distraction and time blocking.",
+ex:["Build a weekly schedule","Identify three important tasks each morning","Complete one deep-work session daily","Use a weekly review","Track habits for 30 days","Practise active recall when learning","Measure output rather than hours spent"],
+out:"Become more focused, consistent and effective without confusing busyness with productivity."},
+
+{n:"Adulting & Real-world Skills",s:"Adulting",c:"#0f6b73",sub:"Finance, career, communication and responsibilities",
+obj:"Become financially independent, professionally capable and responsible in everyday life — subjects rarely taught systematically in school or college.",
+topics:{t:"Personal finance",h:["Subtopic","Principles / concepts","Practical lesson"],r:[
+["Income","Active vs passive income","Understand how you earn"],["Expenses","Fixed vs variable expenses","Know where your money goes"],["Budgeting","Zero-based budget, 50/30/20 rule","Allocate income intentionally"],["Saving","Emergency funds, savings rate","Prepare for unexpected expenses"],["Investing","Compounding, diversification","Invest according to goals and risk"],["Inflation","Purchasing power","Understand the real value of money"],["Equity","Stocks, indices, ETFs","Understand ownership and market risk"],["Mutual funds","NAV, expense ratio, tracking error","Evaluate investment products"],["Debt","Interest rates, amortisation","Borrow responsibly"],["Credit","Credit score, credit report","Maintain credit discipline"],["Insurance","Term, health, motor and general insurance","Understand financial protection"],["Taxation","Income tax, deductions, capital gains","Understand tax obligations"],["Retirement","Financial independence, corpus planning","Plan for long-term needs"],["Estate planning","Nomination, wills, succession","Understand asset transfer"]]},
+t2:{t:"Career and professional life",h:["Subtopic","Frameworks / principles"],r:[["Career planning","Ikigai, career capital"],["Resume","STAR method, accomplishment-based writing"],["Interviews","STAR, structured storytelling"],["Networking","Relationship capital"],["Negotiation","BATNA, ZOPA"],["Leadership","Situational leadership"],["Communication","Active listening, assertiveness"],["Workplace","Stakeholder management"],["Performance","Feedback loops, performance reviews"],["Entrepreneurship","Lean Startup, business model canvas"],["Personal branding","Positioning, credibility, consistency"],["Professional growth","Skill stacking, continuous learning"]]},
+fw:{t:"Important formulas to learn",i:[["Compound interest","A = P(1 + r)ᵗ, for annual compounding"],["Net worth","Total assets − Total liabilities"],["Savings rate","Savings ÷ Take-home income × 100"],["Real return","≈ Nominal return − Inflation"],["EMI","EMI calculation and loan amortisation"],["CAGR","(Ending ÷ Beginning)^(1/n) − 1"]]},
+extra:{t:"Everyday adulting",list:["Banking, UPI and digital security","Credit cards and loans","Rental agreements and property documents","Buying a vehicle or property","Understanding legal contracts","Consumer rights and complaints","Cybersecurity, fraud and phishing","Health insurance and hospital documentation","Travel planning and emergency preparation","Government services and identity documents","First aid and emergency response","Household management and basic cooking"]},
+res:[["India",L("SEBI Investor","https://investor.sebi.gov.in/")+" (investing, risk, fraud prevention, mutual funds); "+L("Reserve Bank of India","https://www.rbi.org.in/")+" (banking, digital payments); "+L("Income Tax Department","https://www.incometax.gov.in/")+" (returns, slabs, deductions); "+L("NPS","https://www.npscra.nsdl.co.in/")+" (retirement); "+L("IRDAI","https://www.irdai.gov.in/")+" (insurance); "+L("National Consumer Helpline","https://consumerhelpline.gov.in/")+"; "+L("NALSA","https://www.nalsa.gov.in/")+" (legal aid); "+L("CERT-In","https://www.cert-in.org.in/")+" (cybersecurity)"],["YouTube","Labour Law Advisor; CA Rachana Ranade; Zerodha Varsity; Pranjal Kamra; Akshat Shrivastava"],["Books","<i>The Psychology of Money</i> – Morgan Housel; <i>Let's Talk Money</i> – Monika Halan; <i>Rich Dad Poor Dad</i> – Robert Kiyosaki (read critically); <i>The Simple Path to Wealth</i> – JL Collins; <i>Never Split the Difference</i> – Chris Voss"],["Podcasts","Paisa Vaisa; The Ken; The Seen and the Unseen; Think School"],["People","Monika Halan, Morgan Housel, Raghuram Rajan, Nithin Kamath, Chris Voss, Adam Grant"]],
+rnote:"SEBI's Money Matters material is an excellent start for budgeting, saving, inflation, compounding, investing, insurance and retirement.",
+ex:["Create a personal monthly budget","Calculate your net worth","Understand your salary slip","Learn to read a bank statement","Understand your insurance coverage","File a sample tax calculation","Practise negotiating a salary","Create a six-month emergency fund plan appropriate to your circumstances"],
+out:"Become capable of managing your finances, career, responsibilities and everyday decisions."},
+
+{n:"Books, Podcasts & Knowledge",s:"Books & Knowledge",c:"#6b4a2b",sub:"Learning, research, reading and intellectual growth",
+obj:"Become a lifelong learner who can find, evaluate, organise and apply knowledge.",
+topics:{h:["Subtopic","Principles / frameworks","Lesson"],r:[
+["Reading","SQ3R, active reading","Read with a purpose"],["Note-taking","Cornell Method","Capture ideas systematically"],["Knowledge management","PARA","Organise information by actionability"],["Knowledge connections","Zettelkasten","Link ideas rather than collect isolated notes"],["Memory","Spaced repetition","Revisit information over time"],["Learning","Feynman Technique","Explain concepts simply"],["Research","Evidence hierarchy","Evaluate source quality"],["Critical analysis","Peer review, replication","Don't accept claims without scrutiny"],["Writing","Clear thinking, structured writing","Express ideas precisely"],["Knowledge synthesis","Concept mapping","Connect ideas across disciplines"],["Teaching","Learning by teaching","Reinforce understanding through explanation"]]},
+t2:{t:"Books to read",h:["Theme","Book"],r:[["General knowledge","A Short History of Nearly Everything – Bill Bryson"],["Human behaviour","Behave – Robert Sapolsky"],["Brain","Livewired – David Eagleman"],["Psychology","The Undoing Project – Michael Lewis"],["Thinking","Thinking, Fast and Slow – Daniel Kahneman"],["Habits","Atomic Habits – James Clear"],["Philosophy","Sophie's World – Jostein Gaarder"],["Money","The Psychology of Money – Morgan Housel"],["Productivity","Deep Work – Cal Newport"],["Relationships","The 5 Love Languages – Gary Chapman (a popular framework, not a validated universal model)"],["Communication","Nonviolent Communication – Marshall Rosenberg"],["Happiness","The Happiness Hypothesis – Jonathan Haidt"]]},
+fw:{t:"Websites and learning platforms",i:[["Coursera","University courses and structured learning","https://www.coursera.org/"],["edX","University-level academic courses","https://www.edx.org/"],["MIT OpenCourseWare","Free academic course materials","https://ocw.mit.edu/"],["OpenLearn","Free Open University courses","https://www.open.edu/openlearn/"],["Google Scholar","Academic papers and research discovery","https://scholar.google.com/"],["PubMed","Biomedical and life-science research","https://pubmed.ncbi.nlm.nih.gov/"],["Stanford Encyclopedia of Philosophy","In-depth philosophy reference","https://plato.stanford.edu/"],["Noba Project","Free psychology learning material","https://nobaproject.com/"],["Aeon","Long-form philosophy, science and culture","https://aeon.co/"],["The Conversation","Academic experts explaining research","https://theconversation.com/"],["Our World in Data","Evidence and visualised global data","https://ourworldindata.org/"]]},
+res:[["Podcasts","Huberman Lab (neuroscience, health); Hidden Brain (human behaviour); The Knowledge Project (mental models); The Happiness Lab; Modern Wisdom (growth, interviews); The Tim Ferriss Show (performance); The Diary of a CEO (long-form interviews); Freakonomics Radio (economics, behaviour); The Psychology Podcast; On Being (meaning, spirituality); The Peter Attia Drive (health, longevity); Deep Questions (focus)"],["Science","Robert Sapolsky, David Eagleman, Andrew Huberman, Lisa Feldman Barrett"],["Psychology","Adam Grant, Laurie Santos, Daniel Kahneman, Jonathan Haidt"],["Philosophy","Alain de Botton, Massimo Pigliucci, Michael Sandel"],["Productivity","Cal Newport, James Clear, Tiago Forte"],["Health","Peter Attia, Matthew Walker, Layne Norton"],["Economics","Morgan Housel, Raghuram Rajan, Esther Duflo"]],
+ex:["Read one book with SQ3R and Cornell notes","Set up a PARA folder structure","Write five linked Zettelkasten notes","Explain one concept with the Feynman Technique","Check one claim against a primary research source"],
+exnote:"Exercises here are suggested from this volume's principles.",
+out:"Build a reliable personal knowledge system, not just a collection of saved videos and unread books."},
+
+{n:"Quotes & Daily Reminders",s:"Quotes",c:"#3b4656",sub:"Wisdom, reflections and principles to remember",
+obj:"Collect memorable principles that help you reflect and take action.",
+topics:{t:"Quote categories",h:["Category","What to collect"],r:[["Life","Time, purpose, change, mortality"],["Discipline","Consistency, effort, responsibility"],["Mindset","Courage, patience, resilience"],["Psychology","Self-awareness, emotional control"],["Relationships","Love, friendship, boundaries"],["Career","Ambition, learning, leadership"],["Money","Wealth, saving, investing"],["Health","Fitness, recovery, longevity"],["Spirituality","Gratitude, peace, compassion"],["Learning","Curiosity, reading, knowledge"]]},
+fw:{t:"Philosophers and thinkers to explore",i:[["Marcus Aurelius","Self-discipline and Stoicism"],["Seneca","Time and mortality"],["Epictetus","Freedom and control"],["Aristotle","Virtue and character"],["Confucius","Ethics and relationships"],["Buddha","Suffering and impermanence"],["Rabindranath Tagore","Humanity and creativity"],["Swami Vivekananda","Strength and self-belief"],["J. Krishnamurti","Self-awareness and conditioning"],["Viktor Frankl","Meaning and responsibility"]]},
+extra:{t:"A quote collection system — every saved quote has",list:["Quote","Original author","Source book, speech or publication","Category","Meaning in your own words","Real-life application","Personal reflection"],ol:1},
+quote:["Waste no more time arguing what a good man should be. Be one.","Marcus Aurelius, Meditations (translation wording varies)"],
+res:[["Philosophy",L("Stanford Encyclopedia","https://plato.stanford.edu/")],["Original texts",L("Project Gutenberg","https://www.gutenberg.org/")],["Books",L("Google Books","https://books.google.com/")],["Essays",L("Aeon","https://aeon.co/")],["Poetry",L("Poetry Foundation","https://www.poetryfoundation.org/")],["Talks",L("TED","https://www.ted.com/")]],
+ex:["Save your first quote with all seven fields","Collect one quote for each of the ten categories","Turn three quotes into personal principles","Read one original text on Project Gutenberg"],
+exnote:"Exercises here are suggested from this volume's collection system.",
+out:"Turn inspirational ideas into personal principles and behaviour, rather than simply reposting them."},
+
+{n:"Self-improvement & Personal Development",s:"Self-improvement",c:"#c4512a",sub:"Identity, confidence, skills and personal growth",
+obj:"Develop your identity, confidence, character, communication and capabilities.",
+topics:{h:["Subtopic","Principles / frameworks","Practical lesson"],r:[
+["Self-awareness","Johari Window","Understand how you see yourself and how others see you"],["Identity","Identity-based habits","Act in alignment with the person you want to become"],["Confidence","Self-efficacy","Build confidence through experience"],["Self-esteem","Self-acceptance","Separate your worth from external validation"],["Emotional intelligence","Daniel Goleman's framework","Recognise and regulate emotions"],["Communication","Active listening","Listen to understand"],["Articulation","Structured communication","Express ideas clearly"],["Body language","Nonverbal communication","Understand nonverbal signals without overinterpreting them"],["Public speaking","Toastmasters, PREP","Communicate with clarity"],["Social skills","Social intelligence","Build genuine connections"],["Character","Virtue ethics","Practise honesty, courage and responsibility"],["Adaptability","Growth mindset","Learn to adjust to change"],["Leadership","Servant leadership","Help others succeed"],["Creativity","Divergent and convergent thinking","Explore and evaluate ideas"],["Skill development","Deliberate practice","Improve specific weaknesses"]]},
+fw:{t:"Important frameworks",list:["Johari Window","Big Five personality model","Emotional Intelligence (EQ)","SMART personal goals","SWOT self-analysis","Ikigai","Wheel of Life","Personal SWOT","Identity-based habits","GROW coaching model","SBI feedback model","PREP communication framework","STAR storytelling framework","30-day skill challenge"]},
+res:[["YouTube","Charisma on Command; Jefferson Fisher; Vinh Giang; TED; Matt Abrahams; HealthyGamerGG"],["Books","<i>Emotional Intelligence</i> – Daniel Goleman; <i>The Confidence Gap</i> – Russ Harris; <i>How to Win Friends and Influence People</i> – Dale Carnegie; <i>Nonviolent Communication</i> – Marshall Rosenberg; <i>Mindset</i> – Carol Dweck"],["Podcasts","WorkLife with Adam Grant; The Mel Robbins Podcast; The Art of Charm; The Psychology Podcast"],["Websites",L("Toastmasters","https://www.toastmasters.org/")+"; "+L("TED","https://www.ted.com/")+"; "+L("Center for Creative Leadership","https://www.ccl.org/")],["People","Daniel Goleman, Adam Grant, Brené Brown, Dale Carnegie, Vinh Giang, Jefferson Fisher, Carol Dweck"]],
+rnote:"MIT and USC keep useful communication collections: difficult conversations, listening, emotional intelligence and conflict.",
+ex:["Record yourself speaking for two minutes every day","Read one article and explain it in your own words","Practise giving and receiving constructive feedback","Learn one new skill every quarter","Ask for feedback from people you trust","Complete a monthly Wheel of Life assessment","Build a portfolio of completed work"],
+out:"Become more confident, articulate, emotionally intelligent and capable."}
+];
+const DEEP=window.DEEP||{};
+D.forEach((d,i)=>{const x=DEEP[String(i+1).padStart(2,'0')];if(x&&Array.isArray(x.sections))d.deep=x});
+const RT={book:"Book",video:"Video / talk",podcast:"Podcast",article:"Article",channel:"Channel",research:"Research"};
+const ROAD=[["Months 1–2","Understand yourself","Life philosophy, mindset, mental models and self-awareness.","Your personal philosophy and 20 life principles",[1,2]],["Months 3–4","Understand the human mind","Psychology, neuroscience, neuroplasticity, memory, attention and emotions.","A personal psychology and brain-science knowledge library",[3]],["Months 5–6","Understand your body","Anatomy, physiology, nutrition, exercise, recovery and sleep.","A human-body reference guide",[4]],["Month 7","Build wellbeing","Mindfulness, emotional resilience, spirituality and purpose.","A personal wellbeing routine",[5]],["Month 8","Master productivity","Deep work, habits, planning, learning and execution.","A personal productivity system",[6]],["Month 9","Learn adulting","Money, investing, taxation, career, relationships and legal awareness.","Your personal adulting handbook",[7]],["Month 10","Become a better learner","Reading, research, note-taking, knowledge management and writing.","Your knowledge management system",[8,9]],["Months 11–12","Personal development","Communication, confidence, character, leadership and integration.","Your personal development playbook",[10]]];
+const WEEK=[["Monday","Study a new topic",45],["Tuesday","Watch a lecture / YouTube",30],["Wednesday","Read a book or research paper",45],["Thursday","Study principles and frameworks",30],["Friday","Listen to a relevant podcast",30],["Saturday","Apply the knowledge",60],["Sunday","Review, write lessons and reflect",30]];
+const TPL=[["Definition","What is this concept?"],["Fundamentals","How does it work?"],["Subtopics","What are the related concepts?"],["Laws & Principles","Which theories, laws and frameworks explain it?"],["Scientific Evidence","What research supports or challenges it?"],["People & Researchers","Who developed or studied this idea?"],["Books & Resources","Which books, lectures and articles explain it?"],["Real-life Examples","Where can I see it in everyday life?"],["Practices","How can I apply it?"],["Lessons & Takeaways","What should I remember?"],["Reflection","How has this changed my thinking?"],["Content Creation","Can I turn this into an article, post or newsletter?"]];
+const EV=[["Evidence-based","Supported by scientific research or established academic literature."],["Framework","A useful model or principle that helps explain or organise ideas."],["Perspective","Philosophy, personal experience, motivational advice or an author's interpretation."]];
+const FIRST=[["Farnam Street","Mental models, decision-making and thinking","https://fs.blog/"],["OpenStax","Free anatomy and physiology textbook","https://openstax.org/subjects/anatomy-and-physiology"],["BrainFacts","Brain science and neuroscience education","https://www.brainfacts.org/"],["Greater Good Science Center","Happiness, compassion and wellbeing research","https://greatergood.berkeley.edu/"],["James Clear","Habits, systems and consistency","https://jamesclear.com/"],["SEBI Investor Education","Indian financial literacy and investing","https://investor.sebi.gov.in/"]];
+
+const KEY="smbs-library-v1";
+let S={t:{},x:{},dn:{},notes:[]};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')S=Object.assign(S,v)}catch(e){}
+if(!S.dn||typeof S.dn!=='object')S.dn={};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tick='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 10.5l4 4 8-9"/></svg>';
+const prog=i=>{const d=D[i];let tot=d.topics.r.length+d.ex.length,done=0;d.topics.r.forEach((_,k)=>S.t[`${i}-${k}`]&&done++);d.ex.forEach((_,k)=>S.x[`${i}-${k}`]&&done++);if(d.deep){tot+=d.deep.sections.length;d.deep.sections.forEach(s=>S.dn[`${i}-${s.id}`]&&done++)}return [done,tot]};
+const pct=i=>{const[a,b]=prog(i);return Math.round(a/b*100)};
+const $=id=>document.getElementById(id);
+let tab={};
+
+function shelf(cur){
+  $('shelf').innerHTML=D.map((d,i)=>`<button class="sp" role="tab" style="background:${d.c};height:${250+(i*37%5)*10}px" data-go="v${i+1}" aria-current="${cur==='v'+(i+1)}" aria-label="${esc(d.n)}${d.deep?' — has deep notes':''}">${d.deep?'<span class="dn" aria-hidden="true"></span>':''}<span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${esc(d.s)}</span><span class="rib"><i style="width:${pct(i)}%"></i></span></button>`).join('')+
+  [['roadmap','Roadmap','12 mo'],['method','Study method','How'],['my-library','My library',S.notes.length+' notes']].map(([h,t,n])=>`<button class="sp alt" role="tab" style="height:230px" data-go="${h}" aria-current="${cur===h}"><span class="n" style="font-size:14px">${n}</span><span class="t">${t}</span><span></span></button>`).join('');
+  const all=D.map((_,i)=>prog(i)).reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0]);
+  $('tot').innerHTML=`<span><b>${all[0]}</b> of ${all[1]} topics &amp; exercises done</span><span><b>${S.notes.length}</b> study entries</span>`;
+}
+const ckb=(k,on,lab)=>`<button class="chk" data-k="${k}" aria-pressed="${!!on}" aria-label="${esc(lab)}">${on?tick:''}</button>`;
+function tbl(t,i,checkable){
+  return `${t.t?`<h3>${esc(t.t)}</h3>`:''}<table class="stack"><thead><tr>${checkable?'<th>Done</th>':''}${t.h.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${t.r.map((r,k)=>{const on=checkable&&S.t[`${i}-${k}`];return `<tr class="${on?'done':''}">${checkable?`<td class="ck">${ckb('t'+i+'-'+k,on,'Mark '+r[0]+' studied')}</td>`:''}${r.map((c,j)=>`<td>${j===0?'<b>'+c+'</b>':c}</td>`).join('')}</tr>`}).join('')}</tbody></table>`;
+}
+function fwHtml(f){
+  if(f.list)return `<h3>${f.t}</h3><div class="grid2">${f.list.map((x,k)=>`<div class="item"><b>${k+1}. ${x}</b></div>`).join('')}</div>`;
+  return `<h3>${f.t}</h3><div class="grid2">${f.i.map(x=>`<div class="item"><b>${x[2]?L(x[0],x[2]):x[0]}</b>${x[1]}</div>`).join('')}</div>`;
+}
+function deepHtml(i){
+  const T=D[i].deep,nx=T.sections.find(s=>!S.dn[`${i}-${s.id}`]);
+  const sec=(s,k)=>{const on=S.dn[`${i}-${s.id}`];return `<section class="dsec" id="ds-${esc(s.id)}"><div class="note" style="margin:0">Day ${k+1} of ${T.sections.length}</div><h3 class="dt">${esc(s.title)}</h3><p class="lede">${esc(s.summary)}</p>
+    ${s.ages?`<h4>Lessons by age</h4><div class="grid2">${s.ages.map(a=>`<div class="item"><b>${esc(a.age)}</b><ul>${a.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`).join('')}</div>`:''}
+    <h4>Key ideas</h4><div class="grid2">${s.keyIdeas.map(x=>`<div class="item"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div>`).join('')}</div>
+    ${s.quote?`<blockquote class="qt"><p>“${esc(s.quote.text)}”</p><div class="note" style="margin:6px 0 0">— ${esc(s.quote.by)}</div></blockquote>`:''}
+    <h4>Put it into practice</h4><div class="grid2"><div class="box"><b>Exercise</b>${esc(s.practice)}</div><div class="box"><b>Reflect</b><ul>${s.reflect.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div><div class="box"><b>Today's action</b>${esc(s.action)}</div></div>
+    <h4>Resources · ${s.resources.length}</h4><table class="stack dres"><thead><tr><th>Type</th><th>Resource</th></tr></thead><tbody>${s.resources.map(r=>`<tr><td>${esc(RT[r.type]||r.type)}</td><td>${L(esc(r.title),esc(r.url))} <span class="note">— ${esc(r.by)}</span>${r.note?`<div class="note" style="margin:2px 0 0">${esc(r.note)}</div>`:''}</td></tr>`).join('')}</tbody></table>
+    <div class="dmark">${ckb('d'+i+'-'+s.id,on,'Mark day '+(k+1)+' complete')}<span>${on?'Day complete':'Mark day '+(k+1)+' complete'}</span></div></section>`};
+  return `<h3>${T.sections.length}-day study plan</h3><p class="note" style="margin-top:0;max-width:70ch">${esc(T.intro)}</p>
+  <ul class="ex">${T.sections.map((s,k)=>{const on=S.dn[`${i}-${s.id}`];return `<li class="${on?'done':''}">${ckb('d'+i+'-'+s.id,on,'Mark day '+(k+1)+' complete')}<span><b>Day ${k+1}</b> · <button class="lk" data-jump="ds-${esc(s.id)}">${esc(s.title)}</button></span>${nx===s?'<span class="tag" style="margin-left:auto">Up next</span>':''}</li>`}).join('')}</ul>
+  ${T.sections.map(sec).join('')}<p class="note">Summaries written in our own words from the linked sources · updated ${esc(T.updated)}.</p>`;
+}
+function vol(i){
+  const d=D[i];document.documentElement.style.setProperty('--c',d.c);
+  const T=tab[i]||(d.deep?'deep':'topics');const[a,b]=prog(i);
+  let body='';
+  if(T==='deep'&&d.deep)body=deepHtml(i);
+  if(T==='topics')body=tbl(d.topics,i,1)+(d.t2?tbl(d.t2,i,0):'')+(d.extra&&!d.extra.ol?`<h3>${d.extra.t}</h3><div class="grid2">${d.extra.list.map(x=>`<div class="item">${x}</div>`).join('')}</div>`:'');
+  if(T==='fw')body=fwHtml(d.fw)+(d.extra&&d.extra.ol?`<h3>${d.extra.t}</h3><ol>${d.extra.list.map(x=>`<li>${x}</li>`).join('')}</ol>`:'')+(d.quote?`<blockquote style="margin:18px 0;padding:16px 20px;border-left:4px solid var(--c);background:var(--card);border-radius:0 10px 10px 0"><p style="font-family:Newsreader,serif;font-size:24px;margin:0">“${d.quote[0]}”</p><p class="note" style="margin:6px 0 0">— ${d.quote[1]}</p></blockquote>`:'');
+  if(T==='ex')body=`<h3>Practical exercises</h3><ul class="ex">${d.ex.map((x,k)=>{const on=S.x[`${i}-${k}`];return `<li class="${on?'done':''}">${ckb('x'+i+'-'+k,on,'Mark done: '+x)}<span>${x}</span></li>`}).join('')}</ul>${d.exnote?`<p class="note">${d.exnote}</p>`:''}`;
+  if(T==='res')body=`<h3>Learning resources</h3><table class="stack res"><thead><tr><th>Type</th><th>Resources</th></tr></thead><tbody>${d.res.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>${d.rnote?`<p class="note">${d.rnote}</p>`:''}`;
+  const mine=S.notes.filter(n=>n.d==i);
+  const tabs=(d.deep?[['deep','Deep notes']]:[]).concat([['topics','Topics & lessons'],['fw','Frameworks'],['ex','Exercises'],['res','Resources']]);
+  $('vw').innerHTML=`<div class="vh"><div class="num">${String(i+1).padStart(2,'0')}</div><div><h2>${esc(d.n)}</h2><p class="obj"><b>Objective:</b> ${d.obj}</p><div class="meta"><span class="bar"><i style="width:${pct(i)}%"></i></span><span>${a} of ${b} done</span>${d.deep?`<span class="tag">Deep notes · ${d.deep.sections.length} days</span>`:''}<span class="tag">${mine.length} study entries</span><a href="#my-library" data-new="${i}">+ Add a study entry</a></div></div></div>
+  <div class="tabs scroll" role="tablist">${tabs.map(([k,t])=>`<button role="tab" data-tab="${k}" aria-selected="${T===k}">${t}</button>`).join('')}</div>
+  <div class="pane">${body}</div><div class="out"><span style="font-family:'Inter Tight';font-size:13px;opacity:.85;display:block;margin-bottom:4px">Your outcome</span>${d.out}</div>`;
+}
+function road(){
+  document.documentElement.style.setProperty('--c','#1d1b16');
+  $('vw').innerHTML=`<style>.rd{display:grid;gap:10px;margin-top:18px}.rd>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}.rd .m{font-family:Newsreader,serif;font-size:20px;white-space:nowrap}.rd .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.rd .chips a{font-size:13px;padding:3px 10px;border-radius:999px;color:#fff;text-decoration:none}@media(max-width:600px){.rd>div{grid-template-columns:minmax(0,1fr);gap:4px}}.wk td:last-child{text-align:right;white-space:nowrap}</style>
+  <div class="vh" style="border-color:var(--ink)"><div class="num" style="color:var(--ink)">12</div><div><h2>A 12-month learning roadmap</h2><p class="obj">Don't study all ten volumes at once. Build understanding progressively; each stage ends in a deliverable you keep.</p></div></div>
+  <div class="rd">${ROAD.map(r=>`<div><div class="m">${r[0]}</div><div><b style="font-size:18px">${r[1]}</b><div>${r[2]}</div><div class="note" style="margin-top:4px">Deliverable: <b style="color:var(--ink)">${r[3]}</b></div><div class="chips">${r[4].map(n=>`<a href="#v${n}" style="background:${D[n-1].c}">${String(n).padStart(2,'0')} ${D[n-1].s}</a>`).join('')}</div></div></div>`).join('')}</div>
+  <h3 style="font-size:28px;margin:36px 0 6px">Your weekly study routine</h3><p class="note" style="margin:0 0 10px">A manageable routine beats hours of content you never apply — about 4½ hours a week.</p>
+  <table class="wk"><thead><tr><th>Day</th><th>Learning activity</th><th style="text-align:right">Time</th></tr></thead><tbody>${WEEK.map(w=>`<tr><td><b>${w[0]}</b></td><td>${w[1]}</td><td>${w[2]} min</td></tr>`).join('')}<tr><td><b>Total</b></td><td></td><td><b>${WEEK.reduce((s,w)=>s+w[2],0)} min</b></td></tr></tbody></table>`;
+}
+function method(){
+  document.documentElement.style.setProperty('--c','#1d1b16');
+  $('vw').innerHTML=`<style>.tp{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;counter-reset:t}.tp div{background:var(--card);border-radius:10px;padding:14px}.tp b{display:block;font-family:Newsreader,serif;font-size:19px}.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.ev div{border:1.5px solid var(--line);border-radius:10px;padding:14px}</style>
+  <div class="vh" style="border-color:var(--ink)"><div class="num" style="color:var(--ink)">✦</div><div><h2>The learning method</h2><p class="obj">Use this twelve-part template for every subtopic you study. The ultimate goal isn't to know 1,000 concepts — it's to understand the important ones deeply enough to change how you think, live, work and relate to people.</p><div class="meta"><button class="chk" id="cpT" style="width:auto;padding:0 14px;min-height:44px">Copy template</button><span id="cpM" role="status"></span></div></div></div>
+  <h3>Topic study template</h3><div class="tp">${TPL.map((t,k)=>`<div><span class="note">${k+1} of 12</span><b>${t[0]}</b>${t[1]}</div>`).join('')}</div>
+  <h3>One important rule: three evidence labels</h3><div class="ev">${EV.map(e=>`<div><b>${e[0]}</b><br>${e[1]}</div>`).join('')}</div>
+  <p class="note">This matters most for psychology, neuroscience, hormones, nutrition and longevity. Podcasts and influencers are useful introductions; verify health claims with research and recognised institutions.</p>
+  <h3>Best resources to bookmark first</h3><div class="grid2">${FIRST.map(f=>`<div class="item"><b>${L(f[0],f[2])}</b>${f[1]}</div>`).join('')}</div>
+  <p class="note">For book summaries: ${L('Shortform','https://www.shortform.com/')}, ${L('Blinkist','https://www.blinkist.com/')} and ${L('Four Minute Books','https://fourminutebooks.com/')}. Use summaries as previews and revision aids, not substitutes for foundational books.</p>`;
+  $('cpT').onclick=()=>{const txt=TPL.map((t,k)=>`${k+1}. ${t[0]} — ${t[1]}\n`).join('\n');navigator.clipboard.writeText(txt).then(()=>$('cpM').textContent='Copied',()=>$('cpM').textContent='Copy blocked here — select the cards instead')};
+}
+let draft=null,filt='all';
+function lib(pre){
+  document.documentElement.style.setProperty('--c','#1d1b16');
+  const d0=pre!=null?pre:(draft?.d??0);
+  const list=S.notes.filter(n=>filt==='all'||n.d==filt).slice().reverse();
+  $('vw').innerHTML=`<style>.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:var(--card);padding:18px;border-radius:14px;margin-top:18px}.fm label{display:grid;gap:4px;font-size:14px;color:var(--mut)}.fm .w{grid-column:1/-1}.fm input,.fm select,.fm textarea{min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}.fm textarea{min-height:160px;resize:vertical}.btn{min-height:44px;padding:8px 18px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}.btn.g{background:none;color:var(--ink);border-color:var(--line)}.nt{border-left:5px solid;padding:12px 16px;background:var(--card);border-radius:0 10px 10px 0;margin-top:10px}.nt h4{margin:0;font-size:18px;font-family:Newsreader,serif}.nt p{margin:6px 0 0;white-space:pre-wrap}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}</style>
+  <div class="vh" style="border-color:var(--ink)"><div class="num" style="color:var(--ink)">${S.notes.length}</div><div><h2>My library</h2><p class="obj">Your own study entries, filed by volume and evidence label. Saved in this browser only — copy your library to back it up.</p></div></div>
+  <form class="fm" id="fm"><label>Volume<select id="fd">${D.map((d,i)=>`<option value="${i}" ${i==d0?'selected':''}>${String(i+1).padStart(2,'0')} · ${esc(d.s)}</option>`).join('')}</select></label>
+  <label>Topic name<input id="ft" required placeholder="e.g. Second-order thinking" value="${esc(draft?.t||'')}"></label>
+  <label>Evidence label<select id="fl">${EV.map(e=>`<option ${draft?.l===e[0]?'selected':''}>${e[0]}</option>`).join('')}</select></label>
+  <label class="w">Notes and lessons<textarea id="fn" placeholder="Definition, how it works, evidence, examples, how you'll apply it, reflection…">${esc(draft?.n||'')}</textarea></label>
+  <div class="w row"><button class="btn" type="submit">Save entry</button><button class="btn g" type="button" id="ins">Insert study template</button></div></form>
+  <div class="row" style="margin-top:24px"><label for="ff" style="font-size:14px;color:var(--mut)">Show</label><select id="ff" style="min-height:44px;padding:8px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg)"><option value="all">All volumes</option>${D.map((d,i)=>`<option value="${i}" ${filt==i?'selected':''}>${esc(d.s)}</option>`).join('')}</select><button class="btn g" id="cp" type="button">Copy my library</button><span id="cpm" role="status" class="note" style="margin:0"></span></div>
+  <div id="nl">${list.length?list.map(n=>`<article class="nt" style="border-color:${D[n.d].c}"><div class="row" style="justify-content:space-between"><h4>${esc(n.t)}</h4><span class="tag">${esc(n.l)}</span></div><div class="note" style="margin:2px 0 0">${esc(D[n.d].s)} · ${esc(n.at)}</div><p>${esc(n.n)}</p><button class="btn g" style="margin-top:8px;min-height:36px" data-del="${esc(n.id)}">Delete</button></article>`).join(''):`<p class="note" style="font-size:16px">No entries yet. Pick a topic you studied this week, give it an evidence label and write what you learned.</p>`}</div>`;
+  const keep=()=>{draft={d:+$('fd').value,t:$('ft').value,l:$('fl').value,n:$('fn').value}};
+  ['fd','ft','fl','fn'].forEach(k=>$(k).addEventListener('input',keep));
+  $('ins').onclick=()=>{const ta=$('fn');ta.value=(ta.value?ta.value+'\n\n':'')+TPL.map(t=>`${t[0]}: `).join('\n');keep();ta.focus()};
+  $('fm').onsubmit=e=>{e.preventDefault();const t=$('ft').value.trim();if(!t){$('ft').focus();return}
+    const dt=new Date();S.notes.push({id:String(Date.now()),d:+$('fd').value,t,l:$('fl').value,n:$('fn').value.trim(),at:dt.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})});draft=null;save();render()};
+  $('ff').onchange=e=>{filt=e.target.value;lib()};
+  $('cp').onclick=()=>{const txt=S.notes.map(n=>`[${D[n.d].s}] ${n.t} (${n.l}, ${n.at})\n${n.n}`).join('\n\n---\n\n')||'(empty)';navigator.clipboard.writeText(txt).then(()=>$('cpm').textContent='Copied',()=>$('cpm').textContent='Copy blocked here')};
+}
+function search(q){
+  q=q.toLowerCase().trim();const hits=[];
+  const strip=s=>String(s).replace(/<[^>]+>/g,'');
+  D.forEach((d,i)=>{const add=(where,txt,tb)=>{const p=strip(txt);if(p.toLowerCase().includes(q))hits.push([i,where,p,tb])};
+    if(d.deep)d.deep.sections.forEach(s=>{add('Deep notes',s.title+' — '+s.summary,'deep');s.keyIdeas.forEach(x=>add('Deep notes · '+s.title,x.t+' — '+x.d,'deep'));s.resources.forEach(r=>add('Deep notes · Resources',r.title+' — '+r.by,'deep'))});
+    d.topics.r.forEach(r=>add('Topics',r.join(' — '),'topics'));d.t2&&d.t2.r.forEach(r=>add(d.t2.t,r.join(' — '),'topics'));
+    (d.fw.list||d.fw.i.map(x=>x[0]+' — '+x[1])).forEach(x=>add('Frameworks',x,'fw'));d.extra&&d.extra.list.forEach(x=>add(d.extra.t,x,d.extra.ol?'fw':'topics'));
+    d.ex.forEach(x=>add('Exercises',x,'ex'));d.res.forEach(r=>strip(r[1]).split(/;\s*/).forEach(x=>add('Resources · '+r[0],x,'res')))});
+  S.notes.forEach(n=>{if((n.t+' '+n.n).toLowerCase().includes(q))hits.push([n.d,'My library',n.t,'lib'])});
+  document.documentElement.style.setProperty('--c','#1d1b16');
+  $('vw').innerHTML=`<div class="vh" style="border-color:var(--ink)"><div class="num" style="color:var(--ink)">${hits.length}</div><div><h2>Results for “${esc(q)}”</h2><p class="obj">Across all ten volumes and your own entries.</p></div></div><div style="margin-top:16px">${hits.slice(0,120).map(h=>`<a href="#v${h[0]+1}" data-tb="${h[3]}" data-i="${h[0]}" style="display:grid;grid-template-columns:10px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none"><span style="background:${D[h[0]].c};border-radius:3px"></span><span><b>${esc(h[2])}</b><br><span class="note">${esc(D[h[0]].s)} · ${esc(h[1])}</span></span></a>`).join('')||'<p class="note">Nothing matched. Try a shorter word.</p>'}</div>`;
+}
+function render(){
+  const h=location.hash.slice(1)||'v1';const q=$('q').value.trim();shelf(q?'':h);
+  if(q.length>1)return search(q);
+  const m=h.match(/^v(\d+)$/);
+  if(m&&D[m[1]-1])vol(m[1]-1);else if(h==='roadmap')road();else if(h==='method')method();else if(h==='my-library')lib();else vol(0);
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){$('q').value='';if(location.hash==='#'+g.dataset.go)render();else location.hash=g.dataset.go;$('view').scrollIntoView({behavior:'smooth',block:'start'});return}
+  const t=e.target.closest('[data-tab]');if(t){const m=location.hash.match(/^#v(\d+)$/);tab[m?m[1]-1:0]=t.dataset.tab;render();return}
+  const j=e.target.closest('[data-jump]');if(j){const el=$(j.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
+  const c=e.target.closest('.chk[data-k]');if(c){const k=c.dataset.k,o=k[0]==='t'?S.t:k[0]==='x'?S.x:S.dn,id=k.slice(1);o[id]?delete o[id]:o[id]=1;save();const y=window.scrollY;render();window.scrollTo(0,y);return}
+  const n=e.target.closest('[data-new]');if(n){e.preventDefault();$('q').value='';draft={d:+n.dataset.new,t:'',l:'Evidence-based',n:''};location.hash='my-library';return}
+  const dl=e.target.closest('[data-del]');if(dl){S.notes=S.notes.filter(x=>x.id!==dl.dataset.del);save();render();return}
+  const r=e.target.closest('[data-tb]');if(r){e.preventDefault();$('q').value='';if(r.dataset.tb==='lib'){location.hash='my-library'}else{tab[+r.dataset.i]=r.dataset.tb;const h='v'+(+r.dataset.i+1);location.hash===('#'+h)?render():location.hash=h}}
+});
+let tm;$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,150)});
+window.addEventListener('hashchange',render);
+render();
+}
+</script>
+</body></html>

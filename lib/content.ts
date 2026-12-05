@@ -15,6 +15,8 @@ export type ProjectMeta = {
   role?: string;
   tags: string[];
   link?: string;
+  cover?: string; // optional image path, e.g. /images/projects/vitafit.jpg
+  coverAlt?: string;
   featured: boolean;
   draft: boolean;
 };
@@ -75,6 +77,8 @@ export function getProjects(): Entry<ProjectMeta>[] {
         role: data.role ? String(data.role) : undefined,
         tags: toStringArray(data.tags),
         link: data.link ? String(data.link) : undefined,
+        cover: data.cover ? String(data.cover) : undefined,
+        coverAlt: data.coverAlt ? String(data.coverAlt) : undefined,
         featured: Boolean(data.featured),
         draft: Boolean(data.draft),
       },

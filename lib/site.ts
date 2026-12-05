@@ -2,11 +2,11 @@
 
 export const site = {
   name: "Sonu Diaries",
-  author: "Sonu",
+  author: "Sonu Banoth",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sonudiaries.com",
   tagline: "Building. Exploring. Creating.",
   description:
-    "The personal website of Sonu — projects, journal entries, photography and Letters from Sonu, a newsletter about building, exploring and creating.",
+    "Sonu Banoth: data engineer turning product manager in Hyderabad. Product case studies, AI, journal, photography and Letters from Sonu.",
   email: "hello@sonudiaries.com", // TODO: replace with your real email
   locale: "en_US",
   socials: [

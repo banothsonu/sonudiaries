@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/container";
 import { PageHeader } from "@/components/page-header";
@@ -5,48 +6,99 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "About",
-  description: "About Sonu: builder, explorer and creator. What I do, what I care about and what I'm working on now.",
+  description:
+    "Sonu Banoth: data engineer turning product manager in Hyderabad, India. Product discovery, strategy, UX and AI, built on four years of enterprise data engineering.",
   path: "/about",
 });
 
-// TODO: replace the placeholder copy below with your own story.
 const now = [
-  "Building this website and the first issues of Letters from Sonu",
-  "Learning more about product design and typography",
-  "Planning a photo trip somewhere with mountains",
+  "Growing from data engineering into product management",
+  "Exploring how AI is changing the way products are discovered, built and used",
+  "Writing product case studies and sharing them here and on LinkedIn",
+  "Building this site and the first issues of Letters from Sonu",
 ];
 
-const values = [
-  { title: "Build in public", text: "Share the work while it's still rough. Feedback beats perfection." },
-  { title: "Stay curious", text: "Follow interesting questions, even when they lead somewhere unexpected." },
-  { title: "Make it beautiful", text: "Care about the details people feel even when they can't name them." },
+const experience = [
+  {
+    role: "Developer-II, Software Engineering",
+    org: "UST Global · Client: Dell Technologies",
+    period: "Oct 2022 – Present",
+    points: [
+      "Enterprise Business Intelligence & Analytics (EBIA) team, Hyderabad",
+      "Partner with business stakeholders and analysts across global regions to turn requirements into clear specifications",
+      "Lead root-cause analysis of recurring data pipeline issues and drive process improvements adopted across the team",
+      "Build and run ETL pipelines (Oracle → Kafka → Greenplum / Teradata) with Informatica, StreamSets, Airflow and Control-M",
+    ],
+  },
+  {
+    role: "Product Management Intern",
+    org: "EJY Health",
+    period: "Sep 2022 – Dec 2022",
+    points: [
+      "Market research and data analysis to inform product strategy",
+      "Analysed user feedback to find product and operational improvements",
+      "Worked across product, engineering, design, data and operations",
+    ],
+  },
+];
+
+const skills = [
+  {
+    title: "Product",
+    items:
+      "Product discovery, product strategy, PRDs, user & market research, product analytics, funnel analysis, RICE prioritisation, UX audits, journey mapping, roadmapping",
+  },
+  {
+    title: "Data & engineering",
+    items: "SQL, Python, ETL & data warehousing, Kafka, Spark, Airflow, CI/CD, HTML/CSS",
+  },
+  {
+    title: "Tools",
+    items: "Figma, UX Pilot, Miro, Notion, Trello, Whimsical, Canva, Google Workspace",
+  },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <PageHeader eyebrow="About" title="A builder with a notebook and a camera.">
+      <PageHeader eyebrow="About" title="A product thinker with an engineer's toolkit.">
         <p>
-          I&apos;m Sonu. This is a placeholder introduction: replace it with a few sentences about who you are,
-          where you&apos;re based and what you spend your days making.
+          I&apos;m Sonu Banoth, based in Hyderabad, India. By day I build data pipelines for enterprise analytics. The
+          rest of the time I study how great products are discovered, designed and grown, with a growing focus on AI.
         </p>
       </PageHeader>
 
       <Container className="grid gap-16 md:grid-cols-[1fr_2fr]">
-        <div aria-hidden className="aspect-[4/5] w-full bg-beige md:sticky md:top-28">
-          {/* TODO: replace with a portrait, e.g. <Image src="/portrait.jpg" alt="Portrait of Sonu" fill /> */}
-          <div className="flex h-full items-end p-6 font-serif text-2xl italic text-stone">Portrait</div>
+        <div className="md:sticky md:top-28 md:self-start">
+          <Image
+            src="/images/sonu-portrait.jpg"
+            alt="Portrait of Sonu Banoth, with curly hair, wearing a red and black checked shirt over a black t-shirt"
+            width={1086}
+            height={1448}
+            preload
+            sizes="(min-width: 768px) 33vw, 100vw"
+            className="h-auto w-full bg-beige"
+          />
+          <p className="mt-3 text-sm text-stone">Sonu Banoth · Hyderabad, India</p>
         </div>
 
         <div className="prose prose-lg prose-editorial max-w-none">
           <h2>The short version</h2>
           <p>
-            I like turning ideas into things people can use. Sometimes that&apos;s software, sometimes it&apos;s a
-            photo series, sometimes it&apos;s an essay. Sonu Diaries is where all of it lives together.
+            For four years I&apos;ve worked in data engineering at UST Global, supporting Dell Technologies&apos;
+            enterprise analytics. The part of the job I enjoy most isn&apos;t the pipelines themselves. It&apos;s
+            sitting with stakeholders, understanding what they actually need, finding the root cause of a problem and
+            turning it into something clear enough to build.
           </p>
           <p>
-            Placeholder paragraph. Talk about your background, the kind of work you do, and what you&apos;re
-            excited to explore next. Keep it personal; this is your diary, after all.
+            That pull towards <em>why</em> and <em>for whom</em> led me to product management: a PM internship at
+            EJY Health, the NextLeap product cohort, The Product Folks programme, and a growing{" "}
+            <Link href="/projects">portfolio of product case studies</Link> on companies like Zepto, Uber, Netflix and
+            IRCTC.
+          </p>
+          <p>
+            Now I&apos;m especially curious about AI: how it changes what products can do, and how product teams
+            decide what is worth building with it. Sonu Diaries is where I write about all of it.
           </p>
 
           <h2>Now</h2>
@@ -56,19 +108,47 @@ export default function AboutPage() {
             ))}
           </ul>
 
-          <h2>What I believe</h2>
-          <div className="not-prose mt-6 grid gap-8 sm:grid-cols-3">
-            {values.map((value) => (
-              <div key={value.title} className="border-t border-ink pt-4">
-                <h3 className="font-serif text-2xl">{value.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-stone">{value.text}</p>
+          <h2>Experience</h2>
+          <div className="not-prose mt-6 space-y-10">
+            {experience.map((job) => (
+              <div key={job.role} className="border-t border-ink pt-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                  <h3 className="font-serif text-2xl">{job.role}</h3>
+                  <p className="text-sm text-stone tabular-nums">{job.period}</p>
+                </div>
+                <p className="mt-1 text-sm text-stone">{job.org}</p>
+                <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed marker:text-sand">
+                  {job.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
 
+          <h2>What I work with</h2>
+          <div className="not-prose mt-6 grid gap-8 sm:grid-cols-3">
+            {skills.map((group) => (
+              <div key={group.title} className="border-t border-ink pt-4">
+                <h3 className="font-serif text-2xl">{group.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-stone">{group.items}</p>
+              </div>
+            ))}
+          </div>
+
+          <h2>Education</h2>
+          <p>
+            <strong>B.Tech, Computer Science and Engineering</strong>, Gokaraju Rangaraju Institute of Engineering
+            and Technology, Hyderabad (2018–2022).
+            <br />
+            Product Management Cohort, NextLeap · Product Management Programme, The Product Folks.
+          </p>
+
           <h2>Say hello</h2>
           <p>
-            The best way to reach me is through the <Link href="/contact">contact page</Link>, or subscribe to{" "}
+            I&apos;m always happy to talk products, data or AI. Reach me through the{" "}
+            <Link href="/contact">contact page</Link>, connect on{" "}
+            <a href="https://www.linkedin.com/in/banothsonu">LinkedIn</a>, or subscribe to{" "}
             <Link href="/newsletter">Letters from Sonu</Link> to follow along.
           </p>
         </div>

@@ -10,11 +10,10 @@ export const site = {
   email: "hello@sonudiaries.com", // TODO: replace with your real email
   locale: "en_US",
   socials: [
-    // TODO: replace with your real profiles
     { label: "GitHub", href: "https://github.com/banothsonu" },
     { label: "Instagram", href: "https://www.instagram.com/sonudiaries/" },
-    { label: "LinkedIn", href: "https://linkedin.com/" },
-    { label: "X", href: "https://x.com/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/banothsonu" },
+    { label: "X", href: "https://x.com/sonudiaries" },
   ],
   newsletter: {
     name: "Letters from Sonu",

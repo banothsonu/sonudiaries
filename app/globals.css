@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Design tokens: minimal editorial palette (black, white, beige). */
+@theme {
+  --color-ink: #111111;
+  --color-paper: #faf8f4;
+  --color-white: #ffffff;
+  --color-beige: #ece4d6;
+  --color-sand: #d9ccb5;
+  --color-stone: #625b52; /* muted text, 6.2:1 on paper */
+  --color-line: #e3dccf;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
+  --tracking-label: 0.18em;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-sand);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Small uppercase label used above headings. */
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-stone);
+  }
+
+  /* Underline that grows on hover, for editorial text links. */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease;
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Long-form reading styles for MDX content. */
+.prose-editorial {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-links: var(--color-ink);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-quotes: var(--color-ink);
+  --tw-prose-quote-borders: var(--color-sand);
+  --tw-prose-hr: var(--color-line);
+  --tw-prose-bullets: var(--color-stone);
+  --tw-prose-counters: var(--color-stone);
+  --tw-prose-captions: var(--color-stone);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-pre-bg: var(--color-ink);
+  --tw-prose-pre-code: var(--color-paper);
+}
+.prose-editorial :where(h2, h3) {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.prose-editorial :where(blockquote) {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.35em;
+}

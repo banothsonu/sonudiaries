@@ -28,6 +28,7 @@ export const navItems = [
   { label: "Projects", href: "/projects" },
   { label: "Journal", href: "/journal" },
   { label: "Photography", href: "/photography" },
+  { label: "Library", href: "/library" },
   { label: "Newsletter", href: "/newsletter" },
   { label: "Contact", href: "/contact" },
 ] as const;

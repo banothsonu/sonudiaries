@@ -40,7 +40,7 @@ export default function HomePage() {
       {/* Hero */}
       <section aria-labelledby="hero-heading">
         <Container className="pt-20 pb-24 sm:pt-32 sm:pb-32">
-          <p className="eyebrow">Sonu Diaries · Personal journal &amp; portfolio</p>
+          <p className="eyebrow">Sonu Banoth · Product, data &amp; AI</p>
           <h1
             id="hero-heading"
             className="mt-8 font-serif text-[clamp(3.25rem,11vw,9.5rem)] leading-[0.92] tracking-[-0.03em]"
@@ -54,8 +54,9 @@ export default function HomePage() {
 
           <div className="mt-14 grid gap-12 border-t border-ink pt-10 md:grid-cols-[1.2fr_1fr] md:gap-20">
             <p className="max-w-xl text-lg leading-relaxed sm:text-xl">
-              Hi, I&apos;m Sonu. I build things on the internet, wander with a camera, and write about what I learn
-              along the way. This is my corner of the web: part portfolio, part notebook.{" "}
+              Hi, I&apos;m Sonu, a data engineer turning product manager in Hyderabad. I build data pipelines by day,
+              write product case studies on the side, and explore how AI is reshaping the products we use. This is my
+              corner of the web: part portfolio, part notebook.{" "}
               <Link href="/about" className="link-underline whitespace-nowrap">
                 More about me →
               </Link>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -74,6 +75,20 @@ async function ProjectArticle({ params }: { params: PageProps<"/projects/[slug]"
           )}
         </dl>
       </Container>
+
+      {meta.cover && (
+        <Container className="pt-12">
+          <Image
+            src={meta.cover}
+            alt={meta.coverAlt ?? ""}
+            width={1600}
+            height={1000}
+            preload
+            sizes="(min-width: 1152px) 1152px, 100vw"
+            className="h-auto w-full bg-beige"
+          />
+        </Container>
+      )}
 
       <Container size="narrow" className="pt-14">
         <div className="prose prose-lg prose-editorial max-w-none">

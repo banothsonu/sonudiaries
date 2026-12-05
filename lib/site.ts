@@ -2,20 +2,22 @@
 
 export const site = {
   name: "Sonu Diaries",
-  author: "Sonu",
+  author: "Sonu Banoth",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sonudiaries.com",
   tagline: "Building. Exploring. Creating.",
   description:
-    "The personal website of Sonu — projects, journal entries, photography and Letters from Sonu, a newsletter about building, exploring and creating.",
+    "Sonu Banoth: data engineer turning product manager in Hyderabad. Product case studies, AI, journal, photography and Letters from Sonu.",
   email: "hello@sonudiaries.com", // TODO: replace with your real email
   locale: "en_US",
   socials: [
-    // TODO: replace with your real profiles
     { label: "GitHub", href: "https://github.com/banothsonu" },
     { label: "Instagram", href: "https://www.instagram.com/sonudiaries/" },
-    { label: "LinkedIn", href: "https://linkedin.com/" },
-    { label: "X", href: "https://x.com/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/banothsonu" },
+    { label: "X", href: "https://x.com/sonudiaries" },
+    { label: "Substack", href: "https://substack.com/@sonudiaries" },
   ],
+  // Travel store: follower deals, trip planning and activities.
+  travelStore: "https://getsetyo.com/p/sonudiaries",
   newsletter: {
     name: "Letters from Sonu",
     pitch:
@@ -28,6 +30,7 @@ export const navItems = [
   { label: "Projects", href: "/projects" },
   { label: "Journal", href: "/journal" },
   { label: "Photography", href: "/photography" },
+  { label: "Travel", href: "/travel" },
   { label: "Library", href: "/library" },
   { label: "Newsletter", href: "/newsletter" },
   { label: "Contact", href: "/contact" },

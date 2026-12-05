@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Container } from "@/components/container";
 import { ContactForm } from "@/components/contact-form";
 import { PageHeader } from "@/components/page-header";
@@ -36,6 +37,15 @@ export default function ContactPage() {
                 </li>
               ))}
             </ul>
+          </div>
+          <div>
+            <h2 className="eyebrow">Travel & brand collaborations</h2>
+            <p className="mt-3 leading-relaxed">
+              Itineraries, hotel stays, UGC and destination campaigns:{" "}
+              <Link href="/travel" className="link-underline">
+                see how we can work together →
+              </Link>
+            </p>
           </div>
         </div>
 

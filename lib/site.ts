@@ -14,7 +14,10 @@ export const site = {
     { label: "Instagram", href: "https://www.instagram.com/sonudiaries/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/banothsonu" },
     { label: "X", href: "https://x.com/sonudiaries" },
+    { label: "Substack", href: "https://substack.com/@sonudiaries" },
   ],
+  // Travel store: follower deals, trip planning and activities.
+  travelStore: "https://getsetyo.com/p/sonudiaries",
   newsletter: {
     name: "Letters from Sonu",
     pitch:
@@ -27,6 +30,7 @@ export const navItems = [
   { label: "Projects", href: "/projects" },
   { label: "Journal", href: "/journal" },
   { label: "Photography", href: "/photography" },
+  { label: "Travel", href: "/travel" },
   { label: "Library", href: "/library" },
   { label: "Newsletter", href: "/newsletter" },
   { label: "Contact", href: "/contact" },

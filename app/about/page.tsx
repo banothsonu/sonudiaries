@@ -20,7 +20,7 @@ const now = [
 
 const experience = [
   {
-    role: "Developer-II, Software Engineering",
+    role: "Software Developer II, Data Engineering",
     org: "UST Global · Client: Dell Technologies",
     period: "Oct 2022 – Present",
     points: [
@@ -50,7 +50,8 @@ const skills = [
   },
   {
     title: "Data & engineering",
-    items: "SQL, Python, ETL & data warehousing, Kafka, Spark, Airflow, CI/CD, HTML/CSS",
+    items:
+      "Teradata, Greenplum, Oracle, SQL Server, SQL, Python, shell, Informatica PowerCenter, StreamSets, Kafka, Hadoop, Spark, Airflow, Control-M, GitLab CI/CD, Splunk",
   },
   {
     title: "Tools",
@@ -99,6 +100,16 @@ export default function AboutPage() {
           <p>
             Now I&apos;m especially curious about AI: how it changes what products can do, and how product teams
             decide what is worth building with it. Sonu Diaries is where I write about all of it.
+          </p>
+
+          <h2>Off the clock</h2>
+          <p>
+            I&apos;m also a travel and lifestyle creator. As{" "}
+            <a href="https://www.instagram.com/sonudiaries/">@sonudiaries</a> I share frames from across India: the
+            ghats of Varanasi, aartis in Rishikesh, mountain light and monsoon treks. You can see a selection on the{" "}
+            <Link href="/photography">photography page</Link>, plan a trip or collaborate with me on{" "}
+            <Link href="/travel">travel</Link>, and read longer notes on{" "}
+            <a href="https://substack.com/@sonudiaries">Substack</a>.
           </p>
 
           <h2>Now</h2>
